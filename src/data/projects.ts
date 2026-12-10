@@ -667,6 +667,130 @@ export const ownProjects: ProjectItem[] = [
     npmLink: "https://www.npmjs.com/package/gitask-cli",
     docsPreviewImage: "/project/gitask/og-image.png",
   },
+  {
+    slug: "tia4-calculator",
+    gallery: [
+      { src: "/project/tia4-calculator/desktop-1.webp", caption: "Calculator" },
+      { src: "/project/tia4-calculator/desktop-2.webp", caption: "User guide" },
+      { src: "/project/tia4-calculator/desktop-3.webp", caption: "Embed docs" },
+    ],
+    mobileGallery: [
+      { src: "/project/tia4-calculator/mobile-1.webp", caption: "Mobile" },
+    ],
+    tagline:
+      "A graphing calculator for the web that any site can embed as a floating bubble with one script tag.",
+    theme: "teal",
+    stats: [
+      { value: "~4 KB", label: "gzipped embed loader" },
+      { value: "7", label: "regression models" },
+      { value: "1", label: "script tag to embed" },
+    ],
+    features: [
+      {
+        title: "Graphing and tables",
+        text: "Define functions, set the window, then graph, zoom, trace and browse a value table.",
+        icon: "chart",
+      },
+      {
+        title: "Deep maths support",
+        text: "Lists, matrices, statistics, probability distributions, finance functions and polynomial roots.",
+        icon: "book",
+      },
+      {
+        title: "Embeddable widget",
+        text: "A Shadow DOM bubble opens the calculator in a sandboxed iframe, with an API to prefill and read results.",
+        icon: "code",
+      },
+      {
+        title: "Works offline",
+        text: "Installable as a PWA, with history and variables saved between visits.",
+        icon: "mobile",
+      },
+    ],
+    snippet: {
+      language: "html",
+      filename: "your-lesson-page.html",
+      code: '<script\n  src="https://bubble-calculator.web.app/v1/embed.js"\n  data-tia4-auto\n  data-position="bottom-right"\n  defer\n></script>',
+    },
+    title: "Tia4 Calculator",
+    duration: "2026",
+    description:
+      "A graphing-calculator-style scientific calculator for the web. It works as a standalone site, and tutorials or course pages can embed it with one script tag.",
+    technologies: [
+      "TypeScript",
+      "React 19",
+      "Zustand",
+      "Tailwind CSS v4",
+      "Vite",
+      "Vitest",
+      "Playwright",
+      "Firebase Hosting",
+    ],
+    achievements: [
+      "Wrote a framework-free expression engine (lexer, Pratt parser, AST and evaluator) that never uses eval",
+      "Modelled the keypad as data and the calculator behaviour as a pure reducer, keeping React views thin",
+      "Built an embed protocol over postMessage where both sides check the sender's origin",
+      "Added a program editor and interpreter with conditionals, loops and jumps",
+      "Wrote a searchable user guide with tests that check every example gives its documented result",
+    ],
+    liveLink: "https://bubble-calculator.web.app/",
+    mediaType: "web",
+    coverImage: "/project/tia4-calculator/cover.webp",
+  },
+  {
+    slug: "img2webp",
+    gallery: [
+      { src: "/project/img2webp/desktop-1.webp", caption: "Drop images" },
+      { src: "/project/img2webp/desktop-2.webp", caption: "Set quality" },
+    ],
+    mobileGallery: [
+      { src: "/project/img2webp/mobile-1.webp", caption: "Mobile" },
+    ],
+    tagline:
+      "A privacy-first image to WebP converter: drop images, pick the quality, download. Nothing is stored.",
+    theme: "slate",
+    features: [
+      {
+        title: "Batch conversion",
+        text: "Drag in several images and download the converted files together.",
+        icon: "layers",
+      },
+      {
+        title: "Quality and resize",
+        text: "Choose the output quality, and resize or rename each file before converting.",
+        icon: "palette",
+      },
+      {
+        title: "Nothing stored",
+        text: "The API converts images in memory and returns them without saving them.",
+        icon: "lock",
+      },
+    ],
+    title: "img2webp",
+    duration: "2026",
+    description:
+      "A small web tool that converts images to WebP. A static Next.js frontend sends each file to a FastAPI service, which converts it with Pillow and returns it without storing it.",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Python",
+      "FastAPI",
+      "Pillow",
+      "Firebase Hosting",
+      "Render",
+    ],
+    achievements: [
+      "Built a drag-and-drop queue with previews and a status for each file",
+      "Kept transparency when converting images that have it",
+      "Split hosting between a static frontend on Firebase and a Python API on Render",
+    ],
+    githubLink: "https://github.com/vannseavlong/Img2web-longcelot",
+    liveLink: "https://img2webp-longcelot.web.app/",
+    mediaType: "web",
+    coverImage: "/project/img2webp/cover.webp",
+  },
 ];
 
 export const schoolProjects: ProjectItem[] = [
