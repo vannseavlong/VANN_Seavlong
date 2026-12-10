@@ -594,6 +594,79 @@ export const ownProjects: ProjectItem[] = [
     mediaType: "web",
     coverImage: "/images/projects/ib-math-guide/opengraph-image.png",
   },
+  {
+    slug: "gitask",
+    gallery: [
+      { src: "/project/gitask/desktop-1.webp", caption: "Kanban board" },
+      { src: "/project/gitask/desktop-2.webp", caption: "Overview" },
+      { src: "/project/gitask/desktop-3.webp", caption: "Sprint" },
+      { src: "/project/gitask/desktop-4.webp", caption: "Home, across projects" },
+    ],
+    tagline:
+      "A Kanban board for a plain-Markdown Tasks folder: the folder is the status, and git is the history.",
+    theme: "blue",
+    stats: [
+      { value: "3", label: "ways to use it: VS Code, CLI and browser" },
+      { value: "690+", label: "test cases across 80 test files" },
+      { value: "0.8.0", label: "current version" },
+    ],
+    features: [
+      {
+        title: "Git-backed moves",
+        text: "Dragging a card runs git mv, updates the task date and commits only that file. It never pushes.",
+        icon: "bolt",
+      },
+      {
+        title: "Plain Markdown tasks",
+        text: "One file per task, with no database or accounts, so people and coding agents share one board.",
+        icon: "book",
+      },
+      {
+        title: "Planning views",
+        text: "Board, list, timeline, overview and sprint views, with assignees, sub-tasks and custom fields.",
+        icon: "chart",
+      },
+      {
+        title: "Reports and GitHub sync",
+        text: "Export done work by person as HTML, Markdown or CSV, and optionally sync one way to GitHub Issues.",
+        icon: "cloud",
+      },
+    ],
+    snippet: {
+      language: "bash",
+      filename: "terminal",
+      code: "npx gitask-cli serve             # board in your browser\ngitask new Web-login-page        # create from the template\ngitask move <task> <column>      # git mv + date bump + commit\ngitask report --format md        # what was done, by person",
+    },
+    title: "GITASK",
+    duration: "2026",
+    description:
+      "A git-backed Kanban for a Tasks folder, shipped as a VS Code extension and an npm CLI with a local browser UI. Moving a card moves the Markdown file and commits the change.",
+    technologies: [
+      "TypeScript",
+      "Node.js",
+      "React 19",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "VS Code Extension API",
+      "esbuild",
+      "Vite",
+      "Docusaurus",
+      "pnpm",
+    ],
+    achievements: [
+      "Split the project into a pure TypeScript core, a CLI, a VS Code extension and one React UI shared by the extension webview and the browser",
+      "Made card moves safe for a working repo by committing only the task's own paths, leaving other staged or dirty files untouched",
+      "Built a local browser UI that listens on 127.0.0.1, requires a random token on every request and rejects requests from other web pages",
+      "Tested the core against real temporary git repositories",
+      "Automated releases so a version tag publishes the CLI to npm and the extension to the VS Code Marketplace and Open VSX",
+      "Wrote a documentation website with Docusaurus",
+    ],
+    githubLink: "https://github.com/vannseavlong/GITASK",
+    mediaType: "open-source",
+    docsLink: "https://gitask-me.web.app/",
+    npmLink: "https://www.npmjs.com/package/gitask-cli",
+    docsPreviewImage: "/project/gitask/og-image.png",
+  },
 ];
 
 export const schoolProjects: ProjectItem[] = [
