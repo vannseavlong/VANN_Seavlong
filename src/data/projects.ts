@@ -28,11 +28,122 @@ export interface ProjectItem {
   coverImage?: string;
   /** Set to false to skip generating a /projects/[slug] page and hide "View Details". Defaults to true. */
   hasDetailPage?: boolean;
+
+  // --- Detail page showcase (all optional) ---
+  /** One-line hook shown under the title in the detail page hero */
+  tagline?: string;
+  /** Your role on the project, shown as a hero stat */
+  role?: string;
+  /** Highlight numbers shown as chips in the hero. Only use numbers that are verifiable. */
+  stats?: ProjectStat[];
+  /** "What it does" cards */
+  features?: ProjectFeature[];
+  /** Desktop screenshots shown in browser frames (/public paths). */
+  gallery?: ProjectShot[];
+  /** Mobile screenshots shown in phone frames, for web projects. Apps use `screenshots`. */
+  mobileGallery?: ProjectShot[];
+  /** Illustrative mockup (SVG/PNG) used when there are no real screenshots. */
+  illustration?: string;
+  /** Code/terminal snippet rendered in an editor window */
+  snippet?: ProjectSnippet;
+  /** Accent color of the detail page hero. Defaults to "blue". */
+  theme?: ProjectTheme;
+}
+
+export type ProjectTheme =
+  "blue" | "violet" | "emerald" | "amber" | "rose" | "teal" | "slate";
+
+export type FeatureIcon =
+  | "bolt"
+  | "lock"
+  | "database"
+  | "mobile"
+  | "globe"
+  | "chart"
+  | "users"
+  | "palette"
+  | "code"
+  | "terminal"
+  | "cloud"
+  | "star"
+  | "keyboard"
+  | "book"
+  | "gift"
+  | "layers";
+
+export interface ProjectStat {
+  value: string;
+  label: string;
+}
+
+export interface ProjectFeature {
+  title: string;
+  text: string;
+  icon?: FeatureIcon;
+}
+
+export interface ProjectShot {
+  src: string;
+  caption?: string;
+}
+
+export interface ProjectSnippet {
+  filename: string;
+  language: string;
+  code: string;
 }
 
 export const ownProjects: ProjectItem[] = [
   {
     slug: "paw-pet-service-booking-app",
+    tagline:
+      "A pet-service booking platform: Flutter mobile app, Express API on Google Sheets, and a React admin portal.",
+    theme: "violet",
+    stats: [
+      {
+        value: "51",
+        label: "REST endpoints",
+      },
+      {
+        value: "12",
+        label: "app screens",
+      },
+      {
+        value: "10",
+        label: "Sheets tables",
+      },
+      {
+        value: "3",
+        label: "codebases",
+      },
+    ],
+    features: [
+      {
+        title: "Clean-architecture Flutter app",
+        text: "Four-layer structure (core, data, domain, presentation) with GetX for state, DI and navigation, plus dev and prod flavors.",
+        icon: "mobile",
+      },
+      {
+        title: "Booking flow",
+        text: "Browse shops, search, view pet details, add a booking and get a confirmation screen, across 12 screens.",
+        icon: "bolt",
+      },
+      {
+        title: "Role-based API",
+        text: "Express 5 API with user, merchant and admin roles, Google OAuth, merchant invites and applications, and rate limiting.",
+        icon: "lock",
+      },
+      {
+        title: "Admin portal",
+        text: "React/Vite dashboard for orders, shops, users, content catalogue and merchant applications, built on ShadcnUI and TanStack Router.",
+        icon: "layers",
+      },
+    ],
+    snippet: {
+      language: "bash",
+      filename: "backend_paw (terminal)",
+      code: "pnpm dev                 # API with hot reload\npnpm db:sync             # push schemas/ to Google Sheets\npnpm db:seed seeds/admin.ts --skip-existing\npnpm test                # vitest suite, in-memory fake adapter",
+    },
     title: "Paw: Pet Service Booking App",
     duration: "June 1 - 12, 2026",
     description:
@@ -58,7 +169,10 @@ export const ownProjects: ProjectItem[] = [
       "Implemented REST APIs for auth, profiles, bookings, and services using Express 5 and JWT sessions, deployed on Render with separate dev and prod build flavors",
     ],
     repositories: [
-      { label: "Mobile App", url: "https://github.com/vannseavlong/pet_carring" },
+      {
+        label: "Mobile App",
+        url: "https://github.com/vannseavlong/pet_carring",
+      },
       { label: "Backend", url: "https://github.com/vannseavlong/backend_paw" },
     ],
     mediaType: "app",
@@ -74,6 +188,71 @@ export const ownProjects: ProjectItem[] = [
   },
   {
     slug: "longcelot-sheet-db",
+    gallery: [
+      {
+        src: "/project/longcelot-sheet-db/desktop-1.webp",
+        caption: "Documentation home",
+      },
+      { src: "/project/longcelot-sheet-db/desktop-2.webp", caption: "Guides" },
+      {
+        src: "/project/longcelot-sheet-db/desktop-3.webp",
+        caption: "API reference",
+      },
+    ],
+    mobileGallery: [
+      {
+        src: "/project/longcelot-sheet-db/mobile-1.webp",
+        caption: "Docs on mobile",
+      },
+    ],
+    tagline:
+      "A schema-first TypeScript database adapter that uses Google Sheets as the storage engine, published on npm.",
+    theme: "emerald",
+    stats: [
+      {
+        value: "17",
+        label: "CLI commands",
+      },
+      {
+        value: "411",
+        label: "test cases across 33 test files",
+      },
+      {
+        value: "0.1.48",
+        label: "current npm version",
+      },
+      {
+        value: "3",
+        label: "optional SQL adapters",
+      },
+    ],
+    features: [
+      {
+        title: "Schema-first DSL",
+        text: "Define tables in TypeScript with defineTable and column builders; they become sheet tabs automatically.",
+        icon: "code",
+      },
+      {
+        title: "Actor-based isolation",
+        text: "Each user role owns its own Google Sheet, while an admin registry sheet stays central, with a cross-actor permission matrix.",
+        icon: "users",
+      },
+      {
+        title: "Auth built in",
+        text: "createAuthRouter wires Google Sign-In and JWT in one call, with role-based registration policy.",
+        icon: "lock",
+      },
+      {
+        title: "Safe migrations",
+        text: "Hash-based schema versioning detects stale user sheets, and sync --all-users pushes changes with rate-limit backoff.",
+        icon: "database",
+      },
+    ],
+    snippet: {
+      language: "typescript",
+      filename: "schemas/user/bookings.ts",
+      code: "export default defineTable({\n  name: 'bookings',\n  actor: 'user',\n  timestamps: true,\n  columns: {\n    booking_id: string().required().unique(),\n    service: string().required(),\n    status: string().enum(['pending','confirmed','cancelled']).default('pending'),\n    price: number().min(0),\n  },\n});",
+    },
     title: "longcelot-sheet-db",
     duration: "2026",
     description:
@@ -106,6 +285,70 @@ export const ownProjects: ProjectItem[] = [
   },
   {
     slug: "project-control-center",
+    gallery: [
+      {
+        src: "/images/projects/pcc/opengraph-image.png",
+        caption: "Mission Control dashboard",
+      },
+      {
+        src: "/project/project-control-center/desktop-1.webp",
+        caption: "Secure sign-in (email or Google)",
+      },
+    ],
+    mobileGallery: [
+      {
+        src: "/project/project-control-center/mobile-1.webp",
+        caption: "Mobile sign-in",
+      },
+    ],
+    tagline:
+      "One dark-themed dashboard for backend uptime, frontend deploys and Claude Code agents across all my side projects.",
+    theme: "slate",
+    stats: [
+      {
+        value: "23",
+        label: "API route handlers",
+      },
+      {
+        value: "5",
+        label: "Google Sheets tables",
+      },
+      {
+        value: "4",
+        label: "apps",
+      },
+      {
+        value: "10 min",
+        label: "health-check cron interval",
+      },
+    ],
+    features: [
+      {
+        title: "Backend uptime",
+        text: "Pings Render services on a schedule, auto-detects /health endpoints, wakes sleeping free-tier services and keeps response-time history.",
+        icon: "chart",
+      },
+      {
+        title: "Deploy status",
+        text: "Pulls live Vercel deploy state per project, with auto-scraped Open Graph thumbnails and no screenshot service.",
+        icon: "cloud",
+      },
+      {
+        title: "Home-screen widgets",
+        text: "Installable PWA plus SwiftUI/WidgetKit and Kotlin/Jetpack Glance widgets using a revocable, SHA-256-hashed token.",
+        icon: "mobile",
+      },
+      {
+        title: "Zero database cost",
+        text: "Data lives in a Google Sheet through longcelot-sheet-db; auth is a single allowlisted email via password or Google OAuth.",
+        icon: "database",
+      },
+    ],
+    snippet: {
+      language: "bash",
+      filename: "terminal",
+      code: "pnpm install     # installs the whole workspace\npnpm dev         # starts apps/web\npnpm build       # builds every package/app\npnpm type-check  # type-checks every package/app\npnpm --filter @pcc/db db:sync   # sync sheet schemas",
+    },
     title: "Project Control Center",
     duration: "2026",
     description:
@@ -138,6 +381,62 @@ export const ownProjects: ProjectItem[] = [
   },
   {
     slug: "birthday-wish",
+    gallery: [
+      {
+        src: "/project/birthday-wish/desktop-1.webp",
+        caption: "Write your wish",
+      },
+      {
+        src: "/project/birthday-wish/desktop-2.webp",
+        caption: "Blow out the candles",
+      },
+    ],
+    mobileGallery: [
+      { src: "/project/birthday-wish/mobile-1.webp", caption: "Wish input" },
+      {
+        src: "/project/birthday-wish/mobile-2.webp",
+        caption: "Cake animation",
+      },
+    ],
+    tagline:
+      "An interactive 3D Valentine's photo gallery with a gift-unboxing animation and floating photo cards.",
+    theme: "rose",
+    stats: [
+      {
+        value: "11",
+        label: "3D gallery layouts",
+      },
+      {
+        value: "17",
+        label: "React components",
+      },
+      {
+        value: "86",
+        label: "photo assets in the gallery folder",
+      },
+    ],
+    features: [
+      {
+        title: "Gift unboxing",
+        text: "A 3D gift box opens with an animation to start the experience.",
+        icon: "gift",
+      },
+      {
+        title: "Many gallery layouts",
+        text: "Sphere, spiral, tunnel, cone, heart, kaleidoscope, carousel, film strip, masonry and more.",
+        icon: "layers",
+      },
+      {
+        title: "Love message editor",
+        text: "Write and preview a heartfelt message in-page.",
+        icon: "star",
+      },
+      {
+        title: "Romantic atmosphere",
+        text: "Floating hearts, stars and ambient effects, built with Three.js, React Three Fiber and Framer Motion.",
+        icon: "palette",
+      },
+    ],
     title: "Birthday Wish",
     duration: "2026",
     description:
@@ -169,6 +468,66 @@ export const ownProjects: ProjectItem[] = [
   },
   {
     slug: "khmer-typing-practice",
+    gallery: [
+      {
+        src: "/project/khmer-typing-practice/desktop-1.webp",
+        caption: "Pick a mode and level",
+      },
+      {
+        src: "/project/khmer-typing-practice/desktop-2.webp",
+        caption: "Live practice with finger guide",
+      },
+    ],
+    mobileGallery: [
+      { src: "/project/khmer-typing-practice/mobile-1.webp", caption: "Home" },
+      {
+        src: "/project/khmer-typing-practice/mobile-2.webp",
+        caption: "Practice",
+      },
+    ],
+    tagline:
+      "A Khmer Unicode typing trainer with a live visual keyboard, finger guidance and coeng-cluster support.",
+    theme: "amber",
+    stats: [
+      {
+        value: "5",
+        label: "practice levels",
+      },
+      {
+        value: "2",
+        label: "keyboard layouts",
+      },
+      {
+        value: "3",
+        label: "practice modes",
+      },
+      {
+        value: "5",
+        label: "word banks, from consonants to speed mix",
+      },
+    ],
+    features: [
+      {
+        title: "Coeng-aware typing",
+        text: "Treats the subscript sign plus consonant as one atomic typeable unit, with Khmer character decomposition.",
+        icon: "keyboard",
+      },
+      {
+        title: "Visual keyboard and finger guide",
+        text: "Color-coded keys per finger, live key highlights and an animated SVG hand diagram.",
+        icon: "palette",
+      },
+      {
+        title: "Live stats",
+        text: "Real-time WPM, accuracy, streak, timer and error count, with a missed-characters heatmap in results.",
+        icon: "chart",
+      },
+      {
+        title: "Personal bests",
+        text: "Stored in localStorage, with confetti on a new record and Web Audio feedback.",
+        icon: "star",
+      },
+    ],
     title: "Khmer Typing Practice",
     duration: "2026",
     description:
@@ -200,6 +559,15 @@ export const ownProjects: ProjectItem[] = [
   },
   {
     slug: "ib-math-guide",
+    gallery: [
+      { src: "/project/ib-math-guide/desktop-1.webp", caption: "Home" },
+      { src: "/project/ib-math-guide/desktop-2.webp", caption: "Topics" },
+      { src: "/project/ib-math-guide/desktop-3.webp", caption: "Resources" },
+    ],
+    mobileGallery: [
+      { src: "/project/ib-math-guide/mobile-1.webp", caption: "Mobile home" },
+      { src: "/project/ib-math-guide/mobile-2.webp", caption: "Mobile topics" },
+    ],
     title: "IB Math Guide",
     duration: "2026",
     description:
@@ -231,6 +599,8 @@ export const ownProjects: ProjectItem[] = [
 export const schoolProjects: ProjectItem[] = [
   {
     slug: "air-quality-monitoring-system",
+    illustration: "/project/air-quality-monitoring-system/cover.svg",
+    theme: "emerald",
     title: "Air Quality Monitoring System",
     duration: "June 2025 - August 2025",
     description:
@@ -252,6 +622,8 @@ export const schoolProjects: ProjectItem[] = [
   },
   {
     slug: "quiz-app",
+    illustration: "/project/quiz-app/cover.svg",
+    theme: "violet",
     title: "Quiz App",
     duration: "June 2025 - August 2025",
     description:
@@ -268,6 +640,8 @@ export const schoolProjects: ProjectItem[] = [
   },
   {
     slug: "movie-booking-ticket-system",
+    illustration: "/project/movie-booking-ticket-system/cover.svg",
+    theme: "rose",
     title: "Movie Booking Ticket System",
     duration: "January 2025 - May 2025",
     description:
@@ -282,6 +656,8 @@ export const schoolProjects: ProjectItem[] = [
   },
   {
     slug: "academic-record-system",
+    illustration: "/project/academic-record-system/cover.svg",
+    theme: "teal",
     title: "Academic Record System Database + Figma UI",
     duration: "July 2024 - August 2024",
     description:
@@ -297,13 +673,14 @@ export const schoolProjects: ProjectItem[] = [
   },
   {
     slug: "rice-quality-detection-system",
+    illustration: "/project/rice-quality-detection-system/cover.svg",
+    theme: "amber",
     title: "Rice Quality Detection System",
     duration: "July 2024 - August 2024",
     description:
       "Created own dataset and trained a model to detect the quality of rice. This project allowed me to understand the basics of machine learning and image classification. Yet this project is not fully completed due to time limitations.",
     technologies: ["Python", "Roboflow", "TensorFlow"],
-    githubLink:
-      "https://github.com/LONGCELOT/Rice-Qualification-Detection.git",
+    githubLink: "https://github.com/LONGCELOT/Rice-Qualification-Detection.git",
     achievements: [
       "Python",
       "Roboflow",
@@ -314,6 +691,69 @@ export const schoolProjects: ProjectItem[] = [
   },
   {
     slug: "baw-project-khmer-enterprise",
+    gallery: [
+      {
+        src: "/project/baw-project-khmer-enterprise/desktop-1.webp",
+        caption: "Khmer landing page",
+      },
+      {
+        src: "/project/baw-project-khmer-enterprise/desktop-3.webp",
+        caption: "English home",
+      },
+      {
+        src: "/project/baw-project-khmer-enterprise/desktop-4.webp",
+        caption: "About the project",
+      },
+    ],
+    mobileGallery: [
+      {
+        src: "/project/baw-project-khmer-enterprise/mobile-1.webp",
+        caption: "Mobile landing",
+      },
+      {
+        src: "/project/baw-project-khmer-enterprise/mobile-2.webp",
+        caption: "Mobile home (English)",
+      },
+    ],
+    tagline:
+      "A bilingual Khmer and English digital education website, rebuilt on one responsive design system.",
+    theme: "teal",
+    stats: [
+      {
+        value: "17",
+        label: "rebuilt HTML pages",
+      },
+      {
+        value: "2",
+        label: "languages",
+      },
+      {
+        value: "9 to 1",
+        label: "duplicated stylesheets merged into one design system",
+      },
+    ],
+    features: [
+      {
+        title: "One design system",
+        text: "A single system.css holds tokens, components, breakpoints, dark mode, print styles and reduced-motion support.",
+        icon: "layers",
+      },
+      {
+        title: "Shared behavior layer",
+        text: "site.js builds the header and footer and powers the mobile drawer, theme switch, scroll reveal and quizzes.",
+        icon: "code",
+      },
+      {
+        title: "Lightweight video",
+        text: "Videos load as thumbnails and the YouTube iframe is created only on click, with search and filters.",
+        icon: "globe",
+      },
+      {
+        title: "Accessible by design",
+        text: "Skip links, semantic landmarks, aria state, visible focus rings and 44px+ touch targets.",
+        icon: "lock",
+      },
+    ],
     title: "BAW Project at Khmer Enterprise (KE)",
     duration: "June 2023 - July 2023",
     description:
@@ -330,6 +770,8 @@ export const schoolProjects: ProjectItem[] = [
   },
   {
     slug: "flappy-bird-game-clone",
+    illustration: "/project/flappy-bird-game-clone/cover.svg",
+    theme: "emerald",
     title: "Flappy Bird Game Clone",
     duration: "April 2023 - June 2023",
     description:
@@ -400,4 +842,6 @@ export const hasDetailPage = (project: ProjectItem): boolean =>
   project.hasDetailPage !== false;
 
 export const getProjectBySlug = (slug: string): ProjectItem | undefined =>
-  allProjects.find((project) => project.slug === slug && hasDetailPage(project));
+  allProjects.find(
+    (project) => project.slug === slug && hasDetailPage(project),
+  );

@@ -18,7 +18,7 @@ const NAV_ITEMS = [
 // on the section it targeted.
 const ACTIVE_LINE_RATIO = 0.35
 
-const Navbar = () => {
+const Navbar = ({ solid = false }: { solid?: boolean }) => {
   const router = useRouter()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -80,7 +80,7 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'navbar-blur shadow-lg' : 'bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || solid ? 'navbar-blur shadow-lg' : 'bg-transparent'
         }`}
     >
       <div className="container mx-auto px-4">

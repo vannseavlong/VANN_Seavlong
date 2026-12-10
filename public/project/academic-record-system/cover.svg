@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#042f2e"/><stop offset="0.6" stop-color="#0f766e"/><stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="th" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+    <linearGradient id="th2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1E40AF"/></linearGradient>
+    <linearGradient id="th3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/></filter>
+    <marker id="many" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M10 6 L1 1 M10 6 L1 11 M10 1v10" stroke="#99f6e4" stroke-width="1.6" fill="none"/>
+    </marker>
+    <marker id="one" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M8 1v10 M4 1v10" stroke="#99f6e4" stroke-width="1.6" fill="none"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="1080" cy="90" r="230" fill="#2dd4bf" opacity="0.14"/>
+  <circle cx="90" cy="690" r="240" fill="#3B82F6" opacity="0.14"/>
+  <g stroke="#fff" stroke-opacity="0.05"><path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200M150 0V750M300 0V750M450 0V750M600 0V750M750 0V750M900 0V750M1050 0V750"/></g>
+
+  <!-- Students table -->
+  <g filter="url(#sh)">
+    <rect x="60" y="80" width="226" height="186" rx="16" fill="#f0fdfa"/>
+    <path d="M60 96a16 16 0 0 1 16-16h194a16 16 0 0 1 16 16v26H60z" fill="url(#th)"/>
+    <text x="80" y="108" font-size="16" font-weight="800" fill="#fff">Students</text>
+    <g font-size="13" fill="#134e4a">
+      <rect x="72" y="136" width="30" height="18" rx="5" fill="#F59E0B"/><text x="87" y="149" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">PK</text><text x="112" y="150" font-weight="700">student_id</text>
+      <text x="112" y="180">full_name</text>
+      <text x="112" y="208">email</text>
+      <rect x="72" y="224" width="30" height="18" rx="5" fill="#3B82F6"/><text x="87" y="237" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">FK</text><text x="112" y="238">major_id</text>
+    </g>
+  </g>
+
+  <!-- Courses table -->
+  <g filter="url(#sh)">
+    <rect x="60" y="440" width="226" height="186" rx="16" fill="#f0fdfa"/>
+    <path d="M60 456a16 16 0 0 1 16-16h194a16 16 0 0 1 16 16v26H60z" fill="url(#th2)"/>
+    <text x="80" y="468" font-size="16" font-weight="800" fill="#fff">Courses</text>
+    <g font-size="13" fill="#134e4a">
+      <rect x="72" y="496" width="30" height="18" rx="5" fill="#F59E0B"/><text x="87" y="509" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">PK</text><text x="112" y="510" font-weight="700">course_id</text>
+      <text x="112" y="540">title</text>
+      <text x="112" y="568">credits</text>
+      <rect x="72" y="584" width="30" height="18" rx="5" fill="#3B82F6"/><text x="87" y="597" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">FK</text><text x="112" y="598">teacher_id</text>
+    </g>
+  </g>
+
+  <!-- Enrollments table (center) -->
+  <g filter="url(#sh)">
+    <rect x="364" y="262" width="226" height="186" rx="16" fill="#f0fdfa"/>
+    <path d="M364 278a16 16 0 0 1 16-16h194a16 16 0 0 1 16 16v26H364z" fill="url(#th3)"/>
+    <text x="384" y="290" font-size="16" font-weight="800" fill="#fff">Enrollments</text>
+    <g font-size="13" fill="#134e4a">
+      <rect x="376" y="318" width="30" height="18" rx="5" fill="#F59E0B"/><text x="391" y="331" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">PK</text><text x="416" y="332" font-weight="700">enroll_id</text>
+      <rect x="376" y="346" width="30" height="18" rx="5" fill="#3B82F6"/><text x="391" y="359" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">FK</text><text x="416" y="360">student_id</text>
+      <rect x="376" y="374" width="30" height="18" rx="5" fill="#3B82F6"/><text x="391" y="387" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">FK</text><text x="416" y="388">course_id</text>
+      <text x="416" y="418">grade</text>
+      <text x="416" y="438" font-size="0"> </text>
+    </g>
+  </g>
+
+  <!-- Teachers table -->
+  <g filter="url(#sh)">
+    <rect x="364" y="520" width="200" height="130" rx="16" fill="#f0fdfa"/>
+    <path d="M364 536a16 16 0 0 1 16-16h168a16 16 0 0 1 16 16v26H364z" fill="url(#th)"/>
+    <text x="384" y="548" font-size="16" font-weight="800" fill="#fff">Teachers</text>
+    <g font-size="13" fill="#134e4a">
+      <rect x="376" y="576" width="30" height="18" rx="5" fill="#F59E0B"/><text x="391" y="589" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">PK</text><text x="416" y="590" font-weight="700">teacher_id</text>
+      <text x="416" y="618">full_name</text>
+      <text x="416" y="640">dept</text>
+    </g>
+  </g>
+
+  <!-- relationships: one (||) to many (crow's foot) -->
+  <g stroke="#99f6e4" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M286 173 H322 V355 H364" marker-start="url(#one)" marker-end="url(#many)"/>
+    <path d="M286 510 H346 V383 H364" marker-start="url(#one)" marker-end="url(#many)"/>
+    <path d="M364 590 H286" marker-start="url(#one)" marker-end="url(#many)"/>
+  </g>
+  <g font-size="11" font-weight="700" fill="#99f6e4" opacity="0.9"><text x="296" y="165">1</text><text x="330" y="338">N</text><text x="296" y="502">1</text><text x="352" y="582">1</text></g>
+
+  <!-- Figma-style UI card -->
+  <g filter="url(#sh)">
+    <rect x="650" y="110" width="500" height="520" rx="22" fill="#ffffff"/>
+    <!-- frame label -->
+    <rect x="650" y="76" width="130" height="24" rx="6" fill="#a855f7" opacity="0"/>
+    <rect x="650" y="110" width="500" height="68" rx="22" fill="#f0fdfa"/>
+    <rect x="650" y="150" width="500" height="28" fill="#f0fdfa"/>
+    <circle cx="694" cy="144" r="20" fill="url(#th)"/>
+    <text x="694" y="150" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">S</text>
+    <text x="728" y="140" font-size="17" font-weight="800" fill="#134e4a">Academic record</text>
+    <text x="728" y="160" font-size="12" fill="#5b7f7b">Semester overview</text>
+    <rect x="1010" y="128" width="116" height="32" rx="16" fill="#ccfbf1"/>
+    <text x="1068" y="149" font-size="13" font-weight="800" fill="#0f766e" text-anchor="middle">GPA 3.7</text>
+
+    <!-- table header -->
+    <rect x="674" y="198" width="452" height="36" rx="10" fill="#0f766e"/>
+    <g font-size="12" font-weight="700" fill="#fff" letter-spacing="0.5">
+      <text x="694" y="221">COURSE</text><text x="900" y="221">CREDITS</text><text x="1010" y="221">GRADE</text>
+    </g>
+    <!-- rows -->
+    <g>
+      <rect x="694" y="254" width="130" height="12" rx="6" fill="#134e4a" opacity="0.8"/><text x="920" y="266" font-size="14" fill="#134e4a" text-anchor="middle">3</text><rect x="1000" y="248" width="46" height="24" rx="12" fill="#d1fae5"/><text x="1023" y="265" font-size="13" font-weight="800" fill="#047857" text-anchor="middle">A</text>
+      <line x1="674" y1="286" x2="1126" y2="286" stroke="#e2e8f0"/>
+      <rect x="694" y="304" width="160" height="12" rx="6" fill="#134e4a" opacity="0.8"/><text x="920" y="316" font-size="14" fill="#134e4a" text-anchor="middle">4</text><rect x="1000" y="298" width="46" height="24" rx="12" fill="#d1fae5"/><text x="1023" y="315" font-size="13" font-weight="800" fill="#047857" text-anchor="middle">A-</text>
+      <line x1="674" y1="336" x2="1126" y2="336" stroke="#e2e8f0"/>
+      <rect x="694" y="354" width="110" height="12" rx="6" fill="#134e4a" opacity="0.8"/><text x="920" y="366" font-size="14" fill="#134e4a" text-anchor="middle">3</text><rect x="1000" y="348" width="46" height="24" rx="12" fill="#dbeafe"/><text x="1023" y="365" font-size="13" font-weight="800" fill="#1E40AF" text-anchor="middle">B+</text>
+      <line x1="674" y1="386" x2="1126" y2="386" stroke="#e2e8f0"/>
+      <rect x="694" y="404" width="140" height="12" rx="6" fill="#134e4a" opacity="0.8"/><text x="920" y="416" font-size="14" fill="#134e4a" text-anchor="middle">2</text><rect x="1000" y="398" width="46" height="24" rx="12" fill="#d1fae5"/><text x="1023" y="415" font-size="13" font-weight="800" fill="#047857" text-anchor="middle">A</text>
+      <line x1="674" y1="436" x2="1126" y2="436" stroke="#e2e8f0"/>
+      <rect x="694" y="454" width="120" height="12" rx="6" fill="#134e4a" opacity="0.8"/><text x="920" y="466" font-size="14" fill="#134e4a" text-anchor="middle">3</text><rect x="1000" y="448" width="46" height="24" rx="12" fill="#fef3c7"/><text x="1023" y="465" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle">B</text>
+    </g>
+    <!-- progress -->
+    <rect x="674" y="504" width="452" height="96" rx="16" fill="#f0fdfa"/>
+    <text x="694" y="534" font-size="13" font-weight="700" fill="#134e4a">Credits earned</text>
+    <rect x="694" y="548" width="412" height="12" rx="6" fill="#ccfbf1"/>
+    <rect x="694" y="548" width="300" height="12" rx="6" fill="url(#th)"/>
+    <rect x="694" y="574" width="70" height="10" rx="5" fill="#134e4a" opacity="0.3"/>
+  </g>
+  <!-- Figma-style selection handles on card -->
+  <g fill="#fff" stroke="#3B82F6" stroke-width="2">
+    <rect x="644" y="104" width="12" height="12" rx="2"/><rect x="1144" y="104" width="12" height="12" rx="2"/>
+    <rect x="644" y="624" width="12" height="12" rx="2"/><rect x="1144" y="624" width="12" height="12" rx="2"/>
+  </g>
+  <rect x="650" y="110" width="500" height="520" rx="22" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="0"/>
+  <rect x="650" y="640" width="150" height="26" rx="6" fill="#3B82F6"/>
+  <text x="725" y="658" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Grades / 500 x 520</text>
+</svg>
