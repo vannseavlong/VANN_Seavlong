@@ -54,7 +54,7 @@ export const PhoneFrame = ({
   sizes = "(min-width: 1024px) 15vw, 40vw",
 }: FrameBase) => (
   <div
-    className={`relative rounded-[2rem] bg-gray-900 p-[6px] shadow-2xl shadow-black/40 ring-1 ring-white/20 ${className}`}
+    className={`rounded-[2rem] bg-gray-900 p-[6px] shadow-2xl shadow-black/40 ring-1 ring-white/20 ${className}`}
   >
     <div className="relative aspect-[9/20] w-full overflow-hidden rounded-[1.6rem] bg-white">
       <Image

@@ -160,7 +160,7 @@ const HeroVisual = ({ project }: { project: ProjectItem }) => {
   // 2) Web / open-source with a real screenshot -> browser (+ phone / terminal)
   if (desktop) {
     return (
-      <div className="relative mx-auto w-full max-w-xl pb-10">
+      <div className={`relative mx-auto w-full max-w-xl ${phones[0] ? "pb-16" : "pb-10"}`}>
         <BrowserFrame
           src={desktop}
           alt={`${project.title} preview`}
@@ -172,7 +172,7 @@ const HeroVisual = ({ project }: { project: ProjectItem }) => {
           <PhoneFrame
             src={phones[0]}
             alt={`${project.title} on mobile`}
-            className="absolute -bottom-2 -right-3 z-10 w-[20%] sm:-right-6"
+            className="absolute bottom-0 right-2 z-10 w-[24%] sm:-right-3"
           />
         )}
         {project.snippet && !phones[0] && (
