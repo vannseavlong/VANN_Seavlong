@@ -25,11 +25,11 @@ export default function Home() {
         <meta property="og:title" content="VANN Seavlong - Portfolio" />
         <meta property="og:description" content="VANN Seavlong - Software Engineer & Full Stack Developer Portfolio" />
         <meta property="og:url" content="https://vann-seavlong.vercel.app/" />
-        <meta property="og:image" content="https://vann-seavlong.vercel.app/images/Me-logo-New.png" />
+        <meta property="og:image" content="https://vann-seavlong.vercel.app/images/og-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="VANN Seavlong - Portfolio" />
         <meta name="twitter:description" content="VANN Seavlong - Software Engineer & Full Stack Developer Portfolio" />
-        <meta name="twitter:image" content="https://vann-seavlong.vercel.app/images/Me-logo-New.png" />
+        <meta name="twitter:image" content="https://vann-seavlong.vercel.app/images/og-image.jpg" />
       </Head>
       <div className="min-h-screen bg-gray-50">
         <Navbar />

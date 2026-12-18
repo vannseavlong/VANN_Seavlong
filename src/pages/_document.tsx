@@ -17,11 +17,11 @@ export default function Document() {
         <meta property="og:title" content="VANN Seavlong - Software Engineer & Full Stack Developer" />
         <meta property="og:description" content="VANN Seavlong - Software Engineer & Full Stack Developer Portfolio" />
         <meta property="og:url" content={SITE_URL} />
-        <meta property="og:image" content={`${SITE_URL}/images/Me-logo-New.png`} />
+        <meta property="og:image" content={`${SITE_URL}/images/og-image.jpg`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="VANN Seavlong - Software Engineer & Full Stack Developer" />
         <meta name="twitter:description" content="VANN Seavlong - Software Engineer & Full Stack Developer Portfolio" />
-        <meta name="twitter:image" content={`${SITE_URL}/images/Me-logo-New.png`} />
+        <meta name="twitter:image" content={`${SITE_URL}/images/og-image.jpg`} />
       </Head>
       <body>
         <Main />
