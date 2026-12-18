@@ -137,7 +137,7 @@ const Hero = () => {
               className="relative w-80 h-80 rounded-full overflow-hidden shadow-2xl border-4 border-white"
             >
               <Image
-                src="/images/profile.webp"
+                src="/images/sketch-me.png"
                 alt="VANN Seavlong"
                 fill
                 sizes="320px"
