@@ -39,6 +39,7 @@ import {
   ProjectShot,
   ProjectTheme,
 } from "../../data/projects";
+import { projectExtras } from "../../data/projectExtras";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import {
@@ -118,6 +119,12 @@ const fade = {
   transition: { duration: 0.5 },
 };
 
+const SITE_URL = "https://vann-seavlong.vercel.app";
+
+/** Trims a description to a length search results can show, on a word boundary. */
+const shorten = (text: string, max = 158) =>
+  text.length <= max ? text : `${text.slice(0, text.lastIndexOf(" ", max - 1))}…`;
+
 /* ------------------------------------------------------------------ */
 /* Hero visual                                                         */
 /* ------------------------------------------------------------------ */
@@ -135,6 +142,7 @@ const HeroVisual = ({ project }: { project: ProjectItem }) => {
       <div className="relative mx-auto flex h-[420px] w-full max-w-md items-center justify-center sm:h-[480px]">
         {left && (
           <PhoneFrame
+hasStatusBar={project.mediaType === "app"}
             src={left}
             alt={`${project.title} screen`}
             className="absolute left-0 top-10 w-[34%] -rotate-6 opacity-90"
@@ -142,12 +150,14 @@ const HeroVisual = ({ project }: { project: ProjectItem }) => {
         )}
         {right && (
           <PhoneFrame
+hasStatusBar={project.mediaType === "app"}
             src={right}
             alt={`${project.title} screen`}
             className="absolute right-0 top-10 w-[34%] rotate-6 opacity-90"
           />
         )}
         <PhoneFrame
+hasStatusBar={project.mediaType === "app"}
           src={front}
           alt={`${project.title} home screen`}
           priority
@@ -170,6 +180,7 @@ const HeroVisual = ({ project }: { project: ProjectItem }) => {
         />
         {phones[0] && (
           <PhoneFrame
+hasStatusBar={project.mediaType === "app"}
             src={phones[0]}
             alt={`${project.title} on mobile`}
             className="absolute bottom-0 right-2 z-10 w-[24%] sm:-right-3"
@@ -333,19 +344,60 @@ export default function ProjectPage({ project, prev, next }: ProjectPageProps) {
 
   const repos = project.repositories ?? (project.githubLink ? [{ label: "GitHub", url: project.githubLink }] : []);
 
+  const extras = projectExtras[project.slug];
+  const pageTitle = `${extras?.seoTitle ?? project.title} - VANN Seavlong`;
+  const summary = extras?.seoDescription ?? shorten(project.tagline ?? project.description);
+  const pageUrl = `${SITE_URL}/projects/${project.slug}`;
+  const ogImage = `${SITE_URL}${
+    project.coverImage ??
+    project.docsPreviewImage ??
+    project.gallery?.[0]?.src ??
+    "/images/og-image.jpg"
+  }`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: project.title,
+        description: summary,
+        url: pageUrl,
+        image: ogImage,
+        keywords: project.technologies.join(", "),
+        author: { "@type": "Person", name: "VANN Seavlong", url: SITE_URL },
+        sameAs: [project.liveLink, project.githubLink, project.npmLink, project.docsLink].filter(Boolean),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Portfolio", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: project.title, item: pageUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
       <Head>
-        <title>{project.title} - VANN Seavlong</title>
-        <meta name="description" content={project.tagline ?? project.description} />
-        <link rel="canonical" href={`https://vann-seavlong.vercel.app/projects/${project.slug}`} />
+        <title>{pageTitle}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={summary} />
+        <meta name="keywords" content={[project.title, ...project.technologies].join(", ")} />
+        <link rel="canonical" href={pageUrl} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={`${project.title} - VANN Seavlong`} />
-        <meta property="og:description" content={project.tagline ?? project.description} />
-        <meta property="og:url" content={`https://vann-seavlong.vercel.app/projects/${project.slug}`} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={summary} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${project.title} - VANN Seavlong`} />
-        <meta name="twitter:description" content={project.tagline ?? project.description} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={summary} />
+        <meta name="twitter:image" content={ogImage} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
       </Head>
 
       <div className="min-h-screen bg-gray-50">
@@ -458,6 +510,7 @@ export default function ProjectPage({ project, prev, next }: ProjectPageProps) {
                           aria-label={`Open ${shot.caption} screenshot`}
                         >
                           <PhoneFrame
+hasStatusBar={project.mediaType === "app"}
                             src={shot.src}
                             alt={`${project.title} - ${shot.caption}`}
                             className="transition-transform duration-300 group-hover:-translate-y-2"
@@ -501,7 +554,7 @@ export default function ProjectPage({ project, prev, next }: ProjectPageProps) {
                         className="group w-36 text-center"
                         aria-label={`Open ${shot.caption ?? "mobile screenshot"}`}
                       >
-                        <PhoneFrame src={shot.src} alt={`${project.title} mobile`} className="transition-transform duration-300 group-hover:-translate-y-2" />
+                        <PhoneFrame hasStatusBar={project.mediaType === "app"} src={shot.src} alt={`${project.title} mobile`} className="transition-transform duration-300 group-hover:-translate-y-2" />
                         {shot.caption && <span className="mt-3 block text-sm font-medium text-gray-600">{shot.caption}</span>}
                       </button>
                     ))}
@@ -587,6 +640,48 @@ export default function ProjectPage({ project, prev, next }: ProjectPageProps) {
                 ))}
               </ol>
             </motion.section>
+
+            {/* ---------------- Future work + collaboration ---------------- */}
+            {extras?.futureWork && (
+              <motion.section {...fade}>
+                <SectionTitle eyebrow="Roadmap" title="Future work" theme={theme} />
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {extras.futureWork.map((item) => (
+                    <li key={item} className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+                      <span aria-hidden className={`mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-current ${t.text}`} />
+                      <span className="text-sm leading-relaxed text-gray-700">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className={`mt-6 flex flex-col gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 ${t.soft}`}>
+                  <div>
+                    <h3 className="text-lg font-bold text-gray-900">Open for collaborators</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-600">
+                      Interested in building {project.title} with me? Ideas, design, testing and code are all welcome.
+                    </p>
+                  </div>
+                  <div className="flex flex-shrink-0 flex-wrap gap-3">
+                    <a
+                      href={`mailto:seavlongvann55@gmail.com?subject=${encodeURIComponent(`Collaborate on ${project.title}`)}`}
+                      className="inline-flex items-center rounded-full bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:scale-105"
+                    >
+                      Get in touch
+                    </a>
+                    {repos[0] && (
+                      <a
+                        href={repos[0].url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-800 transition hover:border-gray-900"
+                      >
+                        <FaGithub className="mr-2 h-4 w-4" /> View the code
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.section>
+            )}
 
             {/* ---------------- Prev / next ---------------- */}
             <nav aria-label="More projects" className="grid gap-4 sm:grid-cols-2">

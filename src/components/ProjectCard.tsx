@@ -13,6 +13,7 @@ import {
   FaGlobe,
   FaCode,
 } from "react-icons/fa";
+import { PhoneFrame } from "./project/DeviceFrames";
 import { ProjectItem, ProjectMediaType, hasDetailPage } from "../data/projects";
 
 const MAX_TECH_TAGS = 4;
@@ -82,14 +83,13 @@ const ProjectCover = ({ project }: { project: ProjectItem }) => {
         {phones.map((src, i) => (
           <div
             key={src}
-            className={`absolute aspect-[9/20] overflow-hidden rounded-2xl border-4 border-gray-900 bg-gray-900 shadow-xl transition-transform duration-500 ${PHONE_SLOTS[i]}`}
+            className={`absolute transition-transform duration-500 ${PHONE_SLOTS[i]}`}
           >
-            <Image
+            <PhoneFrame
               src={src}
               alt={`${project.title} screenshot ${i + 1}`}
-              fill
               sizes="160px"
-              className="object-cover"
+              hasStatusBar
             />
           </div>
         ))}
